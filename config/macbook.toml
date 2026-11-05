@@ -1,0 +1,29 @@
+# Run `acoustics devices` and replace names with exact CoreAudio names if needed.
+# Channels are one-based. Confirm physical speaker mapping on your machine.
+[audio]
+host_api = "Core Audio"
+input_device = "MacBook Pro Microphone"
+output_device = "MacBook Pro Speakers"
+input_channel = 1
+output_channel = 2
+sample_rate = 48000
+
+[sweep]
+start_hz = 200.0
+end_hz = 8000.0
+duration_seconds = 6.0
+peak_dbfs = -18.0
+fade_seconds = 0.02
+
+[capture]
+pre_seconds = 2.0
+post_seconds = 3.0
+countdown_seconds = 5.0
+gap_seconds = 3.0
+level_check_seconds = 1.0
+
+[safety]
+# Neither this cap nor the digital peak establishes a safe acoustic SPL.
+max_peak_dbfs = -12.0
+# A sample at or above this absolute amplitude stops the batch for review.
+clip_threshold = 0.99

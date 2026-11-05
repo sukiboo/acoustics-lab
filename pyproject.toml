@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acoustics-lab"
+version = "0.1.0"
+description = "Local, bounded room-acoustics sweep capture"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0,<3",
+  "sounddevice>=0.5,<0.6",
+  "soundfile>=0.13,<0.14",
+]
+
+[project.scripts]
+acoustics = "acoustics.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/acoustics"]

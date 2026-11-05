@@ -1,0 +1,154 @@
+# Acoustics lab
+
+A local-first CLI for reproducible room-acoustics sweep capture and reverberation experiments.
+
+Designed for exploratory measurements with built-in laptop speakers and microphones. The current capture and volume-management workflow targets macOS; it is not a calibrated sound-level meter.
+
+## Current implementation
+
+The initial `acoustics` CLI implements device discovery, profile validation, dry-run planning, bounded level checks, and separate sweep recordings (M0/M1 functionality).
+
+**Experimental acquisition-only software.** The offline suite covers simulated capture and volume-restoration behavior. Live volume restoration, longer captures, real-device cancellation, and acoustic quality still need validation. Impulse-response recovery, T20 analysis, REW exports, exclusions, and comparison reports are not implemented. A successful recording is not a validated reverberation measurement.
+
+## Setup
+
+From this project directory, using Python 3.11 or newer and [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv sync --locked
+```
+
+This creates `.venv` and installs the CLI and locked dependencies locally. It does not play or record audio. Do not install dependencies during a measurement batch.
+
+## Configure without playback
+
+```sh
+.venv/bin/acoustics devices
+.venv/bin/acoustics validate-config --config config/macbook.toml
+```
+
+Edit `config/macbook.toml` to use the **exact** host API and device names printed by `devices`. The supplied names are examples for built-in MacBook Pro devices; check the inventory on your machine. The tool rejects absent or ambiguous matches and never falls back to default devices.
+
+Channels are one-based: the initial profile selects microphone channel 1 and output channel 2, intended to be the right speaker. Channel mapping still needs confirmation. Other opened output channels receive zeros.
+
+`validate-config` is offline: it checks values, not hardware support. Device listing, format checks, and dry runs do not open playback/recording streams. They do not establish that duplex recording works.
+
+```sh
+.venv/bin/acoustics capture --config config/macbook.toml \
+  --session empty-room --room R1 --position P1 --condition A1 \
+  --count 3 --dry-run
+```
+
+This prints the resolved devices, settings, approximate duration, and intended output directory without creating capture files. `--json` is available on each command; progress and prompts go to stderr.
+
+## Playback and recording
+
+**The commands in this section emit sound and record the microphone. Do not run them until the room and operator are ready.**
+
+Before arming:
+
+1. Confirm built-in speaker/microphone selection and comfortable system volume.
+2. Set microphone mode to Standard where macOS exposes it. The tool does not inspect or disable processing.
+3. Grant microphone permission to the terminal/Python host when prompted. A first permission prompt can interfere with timing; treat initial runs as setup checks.
+4. Silence notifications and other noise sources. Keep the laptop and operator still.
+5. Close other applications that might play audio. The tool's lock prevents overlapping `acoustics` processes, not unrelated applications.
+
+Choose a suitable test volume and set the shell variable `TEST_VOLUME` to that integer percentage. No default or optimum is assumed. Start with one short level check:
+
+```sh
+.venv/bin/acoustics check-levels --config config/macbook.toml --volume "$TEST_VOLUME"
+```
+
+The tool shows its plan and requires typing `ARM`. A level check uses a one-second sweep with the profile's pre/post recording windows, not continuous noise. It saves raw data under `results/custom/level-checks/setup/setup/level-check/` and reports microphone peak/RMS dBFS. Those numbers are not calibrated SPL or an automatic “level OK” verdict.
+
+For agent-driven operation, `--arm` replaces the interactive prompt **after the user has approved the batch**:
+
+```sh
+.venv/bin/acoustics capture --config config/macbook.toml \
+  --session setup-pilot --room R1 --position P1 --condition A1 \
+  --count 3 --volume "$TEST_VOLUME" --arm
+```
+
+Use a setup session until capture and later analysis have been validated. Do not immediately collect a furniture-comparison baseline.
+
+`--volume PERCENT` is required for playback (1–100), but optional for a dry run. The agent chooses it for the approved test; the CLI does not search for an optimum or automatically increase levels. The system default output must match the selected speaker because macOS volume commands affect the default output. Do not switch audio outputs during a batch.
+
+Optional flags:
+
+- `--notes path/to/room-notes.md`: snapshot UTF-8 notes about geometry, operator position, treatment, microphone mode, and room state into every run.
+- `--output /absolute/private/directory`: change the capture root. Relative paths resolve against the current working directory.
+- `--session NAME`: select a session for either capture or level checks.
+- `--json`: machine-readable result on stdout.
+
+Identifiers allow ASCII letters, digits, underscores, and hyphens, starting with a letter or digit. Existing run directories are never reused; numbering advances to the next free `run-NNN`.
+
+### Bounds and stopping
+
+The initial profile uses 48 kHz, a 200–8,000 Hz exponential sweep, a six-second sweep duration, and a −18 dBFS **peak**. Its digital level convention differs from REW's displayed sweep setting. The CLI temporarily applies the explicit test output volume and unmutes playback. It never changes microphone gain.
+
+**Volume policy:** The operator or an authorized agent chooses a conservative test level and announces it before playback. Respect quiet hours and keep the level fixed within matched measurements. No percentage is a prescribed optimum or a calibrated sound-pressure level. The CLI saves the original volume/mute state, applies the requested level, then restores and verifies the original state in a cleanup block, including after failure or cancellation. An unreadable original state prevents playback. Restoration failures produce an error and require attention; the CLI does not silently claim success.
+
+- Default countdown: five seconds before the batch.
+- Separate captures with a configured gap; no averaging.
+- Maximum 10 captures per batch, 60 seconds per recording including block padding, and 128 MiB for the main audio buffers.
+- Profile output cap: −12 dBFS peak; absolute implementation ceiling: −6 dBFS peak. Neither is an acoustic safety calibration.
+- A sample at or above the configured 0.99 absolute input threshold stops the batch for review, as do stream errors, nonfinite samples, or a digitally silent completed recording.
+- Ctrl-C or SIGTERM cancels further captures and requests a short fade in a healthy stream. A stalled stream is aborted after the cancellation timeout. Partial captures are retained where possible.
+- Forced process termination or power loss can prevent volume restoration; inspect the saved original state and restore manually if needed. A switched default output also blocks restoration to avoid changing a different device.
+- Forced termination, power loss, or a storage failure cannot guarantee partial-audio recovery. Inspect the status file; do not treat an unfinished directory as a completed measurement.
+
+A `volume-<batch-id>.json` audit is saved beside the run directories before changing volume. It records original/requested/test/restored settings, operation errors, and restoration verification. Each run's metadata links to it; JSON command output also includes the completed audit. A capture can be complete even when later restoration fails, so check the command exit code and audit as well.
+
+The tool snapshots macOS volume settings before and after each capture where available. A detected change stops the batch. This is a coarse OS snapshot, not per-device gain calibration, and cannot detect settings changed and restored between snapshots.
+
+Exit codes: `0` for operational success, `1` for an acquisition/configuration/storage failure, and `130` for cancellation. Argument syntax errors use argparse's exit code `2`.
+
+## Saved files
+
+```text
+results/custom/<session>/<room>/<position>/<condition>/run-NNN/
+  acquisition-config.toml
+  metadata.json
+  excitation.wav
+  recording.wav
+  submitted-output.wav
+  capture-status.json
+  room-notes.md              # only when --notes is supplied
+```
+
+- `excitation.wav`: exact planned float32 multichannel playback, including silence. One channel carries the sweep; all others are zero.
+- `recording.wav`: unnormalized float32 audio from the selected microphone channel. Failed/cancelled runs can contain only a prefix or no frames.
+- `submitted-output.wav`: callback output buffers through the captured prefix, including a cancellation fade if used. This does not prove that every buffer was played; aborts may discard buffered output.
+- `acquisition-config.toml`: effective settings, including the shorter sweep for a level check.
+- `metadata.json`: device selections, waveform placement, initial volume snapshot, package/source versions and hashes, notes reference, and acquisition conventions.
+- `capture-status.json`: completion state, frame counts, callback times/status, capture levels, final volume snapshot, file hashes, and `files_finalized` flag.
+
+Recordings are padded with less than one 1,024-frame block of additional post-sweep silence so callbacks have fixed sizes. Metadata records the exact frame counts. Do not infer the arrival time from the planned sweep offset: acoustic and device latency remain present in the recording.
+
+Only regard file persistence as complete when `files_finalized` is true. Even then, require `acquisition: complete` for a full capture; acoustic review remains pending. Files are finalized atomically, and finalized raw audio/configuration is not modified by later commands. The active status file is updated during acquisition/finalization.
+
+## Privacy and publishing
+
+Recordings may contain private speech or household sounds. Metadata and error reports can contain absolute filesystem paths, device details, timestamps, and operator notes. The tool does not upload files, but output inside a cloud-synced folder can still sync independently of Git.
+
+This repository contains source code, synthetic offline tests, dependency files, a generic device profile, and documentation—not personal measurements. `.gitignore` allows only reviewed root files and source/test/config directories by default. Results, local planning notes, recordings, runtime metadata, environment files, and common key files are excluded. Keep private profiles and notes in an ignored directory such as `private-notes/`.
+
+Before committing or publishing, inspect the staged files and commit metadata. Ignore rules are a safeguard, not a secret scanner: they can be overridden and do not protect already tracked files. Never commit real recordings, personal room descriptions, credentials, or identifying local paths. Use a GitHub noreply address if you do not want a personal email in commit history.
+
+## Offline tests
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The suite uses the standard library's `unittest`, replaces the audio stream backend, and writes temporary files. It does not play sound or record the microphone. It covers configuration, waveforms, storage, simulated capture failures/cancellation, and CLI batch behavior. It does not establish real-time or acoustic performance.
+
+## Next steps
+
+1. With playback approval, verify comfortable levels, physical channel mapping, and live volume restoration.
+2. Inspect one full capture and its callback status before attempting a finite repeat batch.
+3. Verify cancellation with real hardware before treating the capture workflow as demonstrated.
+4. Implement impulse-response recovery and independently validate it before adding decay metrics.
+5. Validate octave-band decay fits and reversible treatment sensitivity before comparing furnishings.
+
+Keep positions and acquisition settings reproducible. Do not combine baselines from different tools or settings without demonstrating equivalence.

@@ -1,0 +1,47 @@
+# Only reviewed project files are eligible for version control by default.
+/*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/uv.lock
+!/src/
+!/tests/
+!/config/
+/config/*
+!/config/macbook.toml
+
+# Local data stays private even inside an otherwise allowed directory.
+results/
+private-notes/
+recordings/
+captures/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.wav
+*.flac
+*.aif
+*.aiff
+*.mp3
+*.m4a
+*.mdat
+*.npy
+*.npz
+*.log
+room-notes.md
+acquisition-config.toml
+capture-status.json
+metadata.json
+volume-*.json
+
+# Generated files.
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+dist/
+build/

@@ -11,6 +11,8 @@ from acoustics.config import load_config
 from acoustics.constants import (
     BLOCK_SIZE,
     COUNTDOWN_TICK_SECONDS,
+    DEFAULT_ARRIVAL_MAX_SECONDS,
+    DEFAULT_ARRIVAL_MIN_SECONDS,
     DEFAULT_CONFIG,
     DEFAULT_COUNT,
     DEFAULT_OUTPUT,
@@ -32,6 +34,11 @@ def parser():
     validate = commands.add_parser("validate-config", help="Validate a profile offline")
     validate.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     validate.add_argument("--json", action="store_true")
+    analyze = commands.add_parser("analyze", help="Offline provisional impulse recovery; never opens audio devices")
+    analyze.add_argument("run", type=Path, help="Complete, finalized capture directory")
+    analyze.add_argument("--arrival-min-seconds", type=float, default=DEFAULT_ARRIVAL_MIN_SECONDS)
+    analyze.add_argument("--arrival-max-seconds", type=float, default=DEFAULT_ARRIVAL_MAX_SECONDS)
+    analyze.add_argument("--json", action="store_true")
     for name in ("capture", "check-levels"):
         command = commands.add_parser(name)
         command.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -105,7 +112,7 @@ def make_plan(args, config, devices):
             "Microphone mode/processing is not inspected or disabled automatically.",
             "Device format checks do not prove duplex operation or channel mapping.",
             "Results inside a cloud-synced folder may sync independently of this tool.",
-            "Acquisition-only version: no validated impulse response or reverberation metrics.",
+            "Impulse recovery is provisional; no validated impulse response or reverberation metrics.",
         ],
     }
 
@@ -280,6 +287,11 @@ def run_audio_command(args):
 def main():
     args = parser().parse_args()
     try:
+        if args.command == "analyze":
+            from acoustics.analysis import analyze_run
+
+            emit(analyze_run(args.run, args.arrival_min_seconds, args.arrival_max_seconds), args.json)
+            return 0
         if args.command == "validate-config":
             config = load_config(args.config)
             emit({"valid": True, "config": asdict(config), "device_support_checked": False}, args.json)

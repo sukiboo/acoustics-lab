@@ -33,3 +33,15 @@ MIN_TEST_VOLUME = 1
 MAX_SYSTEM_VOLUME = 100
 EXIT_FAILURE = 1
 EXIT_CANCELLED = 130
+
+IMPULSE_ALGORITHM = "ess-compensated-reversal-v1"
+MAX_ANALYSIS_FFT_FRAMES = 1 << 22
+DEFAULT_ARRIVAL_MIN_SECONDS = 0.0
+DEFAULT_ARRIVAL_MAX_SECONDS = 1.0
+IMPULSE_PRE_PEAK_SECONDS = 0.1
+RAW_TAIL_DIAGNOSTIC_SECONDS = 1.0
+CAPTURE_INPUT_FILES = (
+    "acquisition-config.toml", "metadata.json", "excitation.wav",
+    "recording.wav", "submitted-output.wav",
+)
+ESS_WAVEFORM_KIND = "exponential sine sweep with cosine tapers"

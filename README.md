@@ -8,7 +8,7 @@ Designed for exploratory measurements with built-in laptop speakers and micropho
 
 The `acoustics` CLI implements device discovery, profile validation, dry-run planning, bounded level checks, separate sweep recordings, and provisional offline impulse-response recovery.
 
-**Experimental software, not validated reverberation analysis.** All 65 offline tests pass, including 19 analysis tests covering ideal integer delay/gain, inverse weighting, direct-convolution agreement, integrity checks, and silent CLI operation. These checks do not validate physical room responses; independent REW import cross-checks remain pending. Live volume restoration, longer captures, real-device cancellation, and acoustic quality also need validation. T20 analysis, an automated REW export command, exclusions, and comparison reports are not implemented. Successful file processing is not proof of a valid room measurement.
+**Experimental software, not validated reverberation analysis.** The last recorded offline suite run passed all 65 tests, including 19 analysis tests covering ideal integer delay/gain, inverse weighting, direct-convolution agreement, integrity checks, and silent CLI operation. These checks do not validate physical room responses. Separate REW WAV round-trip checks preserved samples, polarity, gain, and rate for a synthetic IR and recovered inspection windows; REW added zero padding and set the peak to time zero. REW numerical decay export now works for imported IRs, but independent noise-aware decay agreement and acoustic validity remain unestablished. Full-length live sweeps and separate three- and five-capture batches completed; normal-success restoration from a different output volume was verified. Muted-state restoration, real-device cancellation, and acoustic quality still need validation. T20 analysis, an automated REW export command, exclusions, and comparison reports are not implemented. Successful file processing is not proof of a valid room measurement.
 
 ## Setup
 
@@ -84,7 +84,7 @@ Identifiers allow ASCII letters, digits, underscores, and hyphens, starting with
 
 ### Bounds and stopping
 
-The initial profile uses 48 kHz, a 200–8,000 Hz exponential sweep, a six-second sweep duration, and a −18 dBFS **peak**. Its digital level convention differs from REW's displayed sweep setting. The CLI temporarily applies the explicit test output volume and unmutes playback. It never changes microphone gain.
+The initial profile uses 48 kHz, a 200–8,000 Hz exponential sweep, a ten-second sweep duration, and a −18 dBFS **peak**, with two seconds recorded before the sweep and five seconds afterward. Its digital level convention differs from REW's displayed sweep setting. The CLI temporarily applies the explicit test output volume and unmutes playback. It never changes microphone gain.
 
 **Volume policy:** The operator or an authorized agent chooses a conservative test level and announces it before playback. Respect quiet hours and keep the level fixed within matched measurements. No percentage is a prescribed optimum or a calibrated sound-pressure level. The CLI saves the original volume/mute state, applies the requested level, then restores and verifies the original state in a cleanup block, including after failure or cancellation. An unreadable original state prevents playback. Restoration failures produce an error and require attention; the CLI does not silently claim success.
 
@@ -129,6 +129,8 @@ Only regard file persistence as complete when `files_finalized` is true. Even th
 
 ## Offline impulse-response inspection
 
+Capture and offline analysis do not require REW. The REW cross-checks described here are historical validation experiments, not part of the routine workflow.
+
 This command processes existing files only. It does not import the audio-device backend, query devices, open streams, or change volume:
 
 ```sh
@@ -142,7 +144,7 @@ Each invocation creates a new `analysis/ess-compensated-reversal-v1-<id>/` direc
 - `analysis-config.json`, `provenance.json`, and `analysis-status.json`: effective options, source hashes/code provenance, completion state, and output hashes. Check `state: complete`; interrupted or failed output is not usable.
 - `impulse-response.wav`: the full, untrimmed linear-convolution result.
 - `inverse-filter.wav` and `reference-response.wav`: inverse filter and finite-bandwidth reference kernel.
-- `impulse-window.wav`: an unnormalized inspection window retaining up to 100 ms before the candidate peak. This is a possible manual IR-import input, not a verified REW round trip.
+- `impulse-window.wav`: an unnormalized inspection window retaining up to 100 ms before the candidate peak. A REW WAV round trip preserved this window's samples in one checked capture; it is not a validated room-decay input.
 - `impulse-metadata.json`: inverse normalization, time origin, candidate search interval, crop bounds, and limitations.
 - `diagnostics.json`, `inspection.svg`, and `report.md`: raw level diagnostics, min/max-envelope plots, and caveats. No reverberation time is calculated.
 
@@ -161,7 +163,7 @@ This exponential compensation follows the sweep's frequency schedule. The normal
 
 FFT convolution is padded to preserve all `recording_frames + N - 1` samples. Computation uses float64; WAV exports use float32. The zero-delay index is `sweep_start_frame + N - 1`. Complete inverse overlap spans full-response frames `[N - 1, recording_frames)`; this is a computational boundary, not a validated noise intersection or decay limit. Pre-arrival artifacts and incomplete-overlap edges remain in the full response.
 
-Analysis is bounded to 4,194,304 FFT frames; larger captures are rejected rather than allocating unbounded working memory. No clock-drift correction, harmonic separation, noise compensation, or decay fitting is applied. Raw pre-sweep/end-window levels are not validated noise floors or SNR. Ideal integer-delay/gain and linear-convolution checks pass. Fractional-delay accuracy, clock mismatch, nonlinear responses, realistic noise/tail handling, and independent REW import/analysis still require validation before acoustic interpretation.
+Analysis is bounded to 4,194,304 FFT frames; larger captures are rejected rather than allocating unbounded working memory. No clock-drift correction, harmonic separation, noise compensation, or decay fitting is applied. Raw pre-sweep/end-window levels are not validated noise floors or SNR. Ideal integer-delay/gain and linear-convolution checks pass. REW WAV round-trip checks cover file interoperability only: request `normalised=false&windowed=false`, decode big-endian float32 percent values and divide by 100, account for added zero padding, and use the returned time origin. In the checked files REW placed the peak at zero; the original nominal-submission timing remains in `impulse-metadata.json`. Fractional-delay accuracy, clock mismatch, nonlinear responses, realistic noise/tail handling, and independent decay-analysis agreement still require validation before acoustic interpretation.
 
 ## Privacy and publishing
 
@@ -185,14 +187,14 @@ Run only the analysis checks with:
 .venv/bin/python -m unittest discover -s tests -p test_analysis.py -v
 ```
 
-Synthetic delay/gain cases cover 44.1, 48, and 96 kHz and sweeps from 0.1 to 6 seconds. Preset acceptance limits are exact sample recovery for integer delays, `1e-6` absolute gain error, and `1e-7` absolute/relative tolerance for float32 waveform comparisons against direct convolution. FFT arithmetic and inverse coefficients use tighter float64 tolerances specified in `tests/test_analysis.py`. These checks do not establish fractional-delay accuracy, real-time performance, acoustic validity, or a detection threshold for furnishing comparisons.
+The last recorded synthetic delay/gain run covered 44.1, 48, and 96 kHz and sweeps from 0.1 to 6 seconds. The longest test case follows the supplied profile's duration; the suite has not been rerun since the profile changed to a 10-second sweep and five-second post-sweep window. Preset acceptance limits are exact sample recovery for integer delays, `1e-6` absolute gain error, and `1e-7` absolute/relative tolerance for float32 waveform comparisons against direct convolution. FFT arithmetic and inverse coefficients use tighter float64 tolerances specified in `tests/test_analysis.py`. These checks do not establish fractional-delay accuracy, real-time performance, acoustic validity, or a detection threshold for furnishing comparisons.
 
 ## Next steps
 
-1. With playback approval, verify comfortable levels, physical channel mapping, and live volume restoration.
-2. Inspect one full capture and its callback status before attempting a finite repeat batch.
-3. Verify cancellation with real hardware before treating the capture workflow as demonstrated.
-4. Cross-check the same synthetic and captured impulse-response exports in REW, then extend validation to clock mismatch, nonlinear responses, and realistic noise/tail behavior before adding decay metrics.
+1. With playback approval, confirm comfortable levels, physical channel mapping, microphone processing mode, and reproducible placement.
+2. Resolve per-band noise/decay quality and suspected contamination before collecting matched room baselines. Retain separate repeats; do not silently average away anomalies.
+3. Verify cancellation and muted-state restoration with real hardware; normal-success changed-volume restoration alone does not demonstrate these cases.
+4. Extend the initial REW file-interoperability checks to independent decay-analysis comparisons, clock mismatch, nonlinear responses, and realistic noise/tail behavior before accepting decay metrics.
 5. Validate octave-band decay fits and reversible treatment sensitivity before comparing furnishings.
 
 Keep positions and acquisition settings reproducible. Do not combine baselines from different tools or settings without demonstrating equivalence.

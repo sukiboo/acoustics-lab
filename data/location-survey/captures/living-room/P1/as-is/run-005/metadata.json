@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "run_id": "run-005",
+  "created_at": "2026-11-07T00:44:09.665773+00:00",
+  "operation": "capture",
+  "labels": {
+    "session": "location-survey",
+    "room": "living-room",
+    "position": "P1",
+    "condition": "as-is"
+  },
+  "devices": {
+    "input": {
+      "index": 0,
+      "name": "MacBook Pro Microphone",
+      "hostapi": 0,
+      "max_input_channels": 1,
+      "max_output_channels": 0,
+      "default_low_input_latency": 0.05235416666666667,
+      "default_low_output_latency": 0.01,
+      "default_high_input_latency": 0.0616875,
+      "default_high_output_latency": 0.1,
+      "default_samplerate": 48000.0,
+      "host_api_name": "Core Audio"
+    },
+    "output": {
+      "index": 1,
+      "name": "MacBook Pro Speakers",
+      "hostapi": 0,
+      "max_input_channels": 0,
+      "max_output_channels": 2,
+      "default_low_input_latency": 0.01,
+      "default_low_output_latency": 0.018708333333333334,
+      "default_high_input_latency": 0.1,
+      "default_high_output_latency": 0.028041666666666666,
+      "default_samplerate": 48000.0,
+      "host_api_name": "Core Audio"
+    }
+  },
+  "config": {
+    "audio": {
+      "host_api": "Core Audio",
+      "input_device": "MacBook Pro Microphone",
+      "output_device": "MacBook Pro Speakers",
+      "input_channel": 1,
+      "output_channel": 2,
+      "sample_rate": 48000
+    },
+    "sweep": {
+      "start_hz": 200.0,
+      "end_hz": 8000.0,
+      "duration_seconds": 10.0,
+      "peak_dbfs": -18.0,
+      "fade_seconds": 0.02
+    },
+    "capture": {
+      "pre_seconds": 2.0,
+      "post_seconds": 5.0,
+      "countdown_seconds": 5.0,
+      "gap_seconds": 3.0,
+      "level_check_seconds": 1.0
+    },
+    "safety": {
+      "max_peak_dbfs": -12.0,
+      "clip_threshold": 0.99
+    }
+  },
+  "profile_source": "config/macbook.toml",
+  "provenance": {
+    "python": "3.14.3 (main, Feb 12 2026, 00:29:58) [Clang 21.1.4 ]",
+    "executable": ".venv/bin/python",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "acoustics-lab": "0.1.0",
+      "numpy": "2.5.4",
+      "sounddevice": "0.5.6",
+      "soundfile": "0.13.1"
+    },
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "__main__.py": "98b392ca316747ae3984de26995841df82e929088c2c13015055c657eb24c848",
+      "analysis.py": "fc194de96aad1fbc04e239c34eba189ad98ac6e19078d25c5d3b37e8bd71d130",
+      "capture.py": "bc00aceb986786d29f7c15fab31907e716a21c1ae668a5e87bb0f8094478f476",
+      "cli.py": "27ece17a25f24738ededecc92e62248fb716c49c21c75f145d2be2080804946e",
+      "config.py": "048abf76b7d1f416d69c364dbd5b075937243cd26c2277d098bae099a3ad74b0",
+      "constants.py": "213271c8a73450d6c17e1f6c0cc57ebc612d0fb59406ce2364ddf884af741df5",
+      "devices.py": "e321691e831fa7f1f97b29c6ff39b2d2ccc2902a37a1d3e54bad466722285231",
+      "excitation.py": "c81a62c36189e598a24b9760032818f05dcde06ea08d99e0bfdbd1fbbb963ba8",
+      "impulse.py": "d66b271c1d12ebabf7db8161fb94864cfbdac687cb6a906f4b0c0259d1789631",
+      "inspection.py": "f43b11ca0fabd803a8105d0bb5a6436b084ab0141ac6e7a8d675858abb505d9f",
+      "storage.py": "1d719e20d9216b82b17bf04be08fae18284e8d2a6fd11caf46e021bc23160732",
+      "volume.py": "d29737302c2c216184ffe571cf5d681d083daaaa588fe59a11f86af4b42bbfa4"
+    },
+    "git": {
+      "revision": "d4c788f4952eb1cdf5523ece09d784f67ccf6586",
+      "dirty": true
+    }
+  },
+  "portaudio_version": [
+    1246976,
+    "PortAudio V19.7.0-devel, revision unknown"
+  ],
+  "volume_before": {
+    "source": "osascript get volume settings",
+    "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+  },
+  "volume_control_file": "data/location-survey/captures/living-room/P1/as-is/volume-b602960f83a441dda00f125cd3378ec6.json",
+  "microphone_mode": "unknown; operator must verify Standard mode",
+  "notes_file": "room-notes.md",
+  "waveform": {
+    "kind": "exponential sine sweep with cosine tapers",
+    "phase_start_radians": 0,
+    "sweep_start_frame": 96000,
+    "sweep_frames": 480000,
+    "post_frames_including_block_padding": 240128,
+    "playback_channels": 2,
+    "active_channel_one_based": 2,
+    "all_other_channels": "zero",
+    "excitation_file": "excitation.wav",
+    "excitation_sha256": "ac5bbe0886df6c823d39ff8c3f6ff973b4c6e7cc74aa716fc8f58968ba575341",
+    "level_convention": "peak amplitude dBFS after fades and normalization"
+  },
+  "recording": {
+    "channels": 1,
+    "selected_input_channel_one_based": 1
+  },
+  "submitted_output_note": "Callback output buffers, including any cancellation fade; hardware delivery is not verified"
+}

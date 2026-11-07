@@ -169,9 +169,11 @@ Analysis is bounded to 4,194,304 FFT frames; larger captures are rejected rather
 
 Recordings may contain private speech or household sounds. Metadata and error reports can contain absolute filesystem paths, device details, timestamps, and operator notes. The tool does not upload files, but output inside a cloud-synced folder can still sync independently of Git.
 
-This repository contains source code, synthetic offline tests, dependency files, a generic device profile, and documentation—not personal measurements. `.gitignore` allows only reviewed root files and source/test/config directories by default. Results, local planning notes, recordings, runtime metadata, environment files, and common key files are excluded. Keep private profiles and notes in an ignored directory such as `private-notes/`.
+This repository contains source code, synthetic offline tests, dependency files, a generic device profile, documentation, and an explicitly approved [path-sanitized four-room survey](data/location-survey/README.md). The survey includes 20 raw recordings, provisional recovery outputs, and review evidence—not validated reverberation results. Audio is unchanged and may contain incidental sounds; path sanitization does not anonymize audio. Room labels, timestamps, and device details remain. Review this dataset before any public release.
 
-Before committing or publishing, inspect the staged files and commit metadata. Ignore rules are a safeguard, not a secret scanner: they can be overridden and do not protect already tracked files. Never commit real recordings, personal room descriptions, credentials, or identifying local paths. Use a GitHub noreply address if you do not want a personal email in commit history.
+`.gitignore` allows reviewed project files and the specific `data/location-survey/` export. Original `results/`, local planning notes, private profiles, environment files, and common key files remain excluded. Keep new captures and identifying metadata outside the tracked export; future exports require separate review and approval.
+
+Before committing or publishing, inspect the staged files and commit metadata. Ignore rules are a safeguard, not a secret scanner: they can be overridden and do not protect already tracked files. Do not commit credentials or identifying local paths. Commit recordings or room-specific data only with explicit approval and a documented privacy review, as for the survey snapshot. Use a GitHub noreply address if you do not want a personal email in commit history.
 
 ## Offline tests
 

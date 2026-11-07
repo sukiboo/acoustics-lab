@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-001",
+      "source_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "analysis_checks": {
+        "analysis-config.json": true,
+        "diagnostics.json": true,
+        "impulse-metadata.json": true,
+        "impulse-response.wav": true,
+        "impulse-window.wav": true,
+        "inspection.svg": true,
+        "inverse-filter.wav": true,
+        "provenance.json": true,
+        "reference-response.wav": true,
+        "report.md": true
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-002",
+      "source_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "analysis_checks": {
+        "analysis-config.json": true,
+        "diagnostics.json": true,
+        "impulse-metadata.json": true,
+        "impulse-response.wav": true,
+        "impulse-window.wav": true,
+        "inspection.svg": true,
+        "inverse-filter.wav": true,
+        "provenance.json": true,
+        "reference-response.wav": true,
+        "report.md": true
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-003",
+      "source_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "analysis_checks": {
+        "analysis-config.json": true,
+        "diagnostics.json": true,
+        "impulse-metadata.json": true,
+        "impulse-response.wav": true,
+        "impulse-window.wav": true,
+        "inspection.svg": true,
+        "inverse-filter.wav": true,
+        "provenance.json": true,
+        "reference-response.wav": true,
+        "report.md": true
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-004",
+      "source_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "analysis_checks": {
+        "analysis-config.json": true,
+        "diagnostics.json": true,
+        "impulse-metadata.json": true,
+        "impulse-response.wav": true,
+        "impulse-window.wav": true,
+        "inspection.svg": true,
+        "inverse-filter.wav": true,
+        "provenance.json": true,
+        "reference-response.wav": true,
+        "report.md": true
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-005",
+      "source_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "analysis_checks": {
+        "analysis-config.json": true,
+        "diagnostics.json": true,
+        "impulse-metadata.json": true,
+        "impulse-response.wav": true,
+        "impulse-window.wav": true,
+        "inspection.svg": true,
+        "inverse-filter.wav": true,
+        "provenance.json": true,
+        "reference-response.wav": true,
+        "report.md": true
+      }
+    }
+  ],
+  "review_file_sha256": {
+    "run-001-analysis.json": "370a6bd19a48ece62811e6c8d839bbb9f543f36c7e826ad7ef55498d77982d88",
+    "run-005-analysis.json": "695492237e41b857632a13b28e79e7a38a0bb624a4b79dfd04ab93b34343c81f",
+    "waveforms.json": "6cd22f66df6e760ebb123927c137f1516f224e0b251c0c002a9b32add1e276d6",
+    "run-002-screen.log": "17a541e919d6ac7a3d4c8517d9f4f77d53a5ba2dc353319a7527a73a81d24f3c",
+    "waveforms.log": "6cd22f66df6e760ebb123927c137f1516f224e0b251c0c002a9b32add1e276d6",
+    "run-002-analysis.json": "e5fccf9b4f9aa2843c218e8da6e7b9a8ab6280e7602a23eada971a73e8462d45",
+    "analyses.json": "413b0bf812410848d40c088eb2dad6491c5e47966b74a572d82cf0bd07ca3b98",
+    "run-001-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-005-screen.log": "4074d62db9daba090e92a4d4f06e8e86892d3bba21f3e8b961e38dc358373d03",
+    "review_waveforms.py": "c7064dab5a4e59404441a512f77158ecbf299083c2ac1ce692cef354089ca62c",
+    "screens.json": "656b84ba761f2bf1591bd7becf75775daa78ce39716beddeee683d7473bc0be5",
+    "run-003-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-004-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-005-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-002-analysis.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-003-screen.log": "e7c56a2873322f57dc9a2c1e67b7503c1fde3c73814a4de983228d432e78184a",
+    "findings.md": "b65d775f8af59a494b66aa435297bf36bb09733147b35c07380ba7581f179986",
+    "run-004-screen.log": "8b4c464f31ae55048f86852293c89ca7b63d17ddf5862a427056931f213520ab",
+    "run-003-analysis.json": "f3cc6648da8cbd998e540a9d883d15e3c7345813037c45c5275e682f902e398f",
+    "run-004-analysis.json": "1d9175fd7f63ff434b2dcfba63953ce96473f57ffb8f84c4e6ffe5594f7b45ab",
+    "waveforms.png": "0b6ce45c547dbe561616f05358806712920a7968fffed3e4145c2f2a8f441697",
+    "waveforms-stderr.log": "29e142b60ca0baea45c533fddca0110f2c3279749f37abc0976dd266bf0c1069",
+    "run-001-screen.log": "5aca8e650c7c77aa51d10d3336ad33761570bf42eee3ef81efa83d8f8d7edd2a"
+  }
+}

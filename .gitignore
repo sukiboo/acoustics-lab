@@ -10,7 +10,7 @@
 /config/*
 !/config/macbook.toml
 
-# Local data stays private even inside an otherwise allowed directory.
+# Local originals stay private; the reviewed survey export is allowlisted below.
 results/
 private-notes/
 recordings/
@@ -36,6 +36,21 @@ acquisition-config.toml
 capture-status.json
 metadata.json
 volume-*.json
+
+# Explicitly approved, path-sanitized survey snapshot only.
+!/data/
+/data/*
+!/data/location-survey/
+/data/location-survey/**
+!/data/location-survey/**/
+!/data/location-survey/**/*.json
+!/data/location-survey/**/*.md
+!/data/location-survey/**/*.toml
+!/data/location-survey/**/*.wav
+!/data/location-survey/**/*.svg
+!/data/location-survey/**/*.png
+!/data/location-survey/**/*.py
+!/data/location-survey/**/*.log
 
 # Generated files.
 .venv/

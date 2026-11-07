@@ -1,0 +1,9 @@
+{
+  "algorithm": "ess-compensated-reversal-v1",
+  "arrival_min_seconds": 0.0,
+  "arrival_max_seconds": 1.0,
+  "inspection_pre_peak_seconds": 0.1,
+  "raw_tail_diagnostic_seconds": 1.0,
+  "computation_dtype": "float64",
+  "wav_subtype": "FLOAT"
+}

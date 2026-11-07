@@ -1,0 +1,259 @@
+{
+  "runs": [
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-001",
+      "labels": {
+        "session": "location-survey",
+        "room": "kitchen",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "acquisition": "complete",
+      "files_finalized": true,
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "captured_frames": 816128,
+      "levels": {
+        "frames": 816128,
+        "finite": true,
+        "peak_linear": 0.024969950318336487,
+        "rms_linear": 0.00564142250265225,
+        "peak_dbfs": -32.05164643490639,
+        "rms_dbfs": -44.972227469419735,
+        "zero_level_convention": "null dBFS represents digital silence, not 0 dBFS",
+        "samples_at_or_above_clip_threshold": 0
+      },
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "metadata_sha256": "6c762970ee90b073c6db090c5fae7f9c404fb7f96c56264f2fd11de3e17071e1",
+      "capture_status_sha256": "f0e94d2b654eae789b5ee2ad57f6c47bd41e273a9a67dddc14631cd560de5bcb",
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-002",
+      "labels": {
+        "session": "location-survey",
+        "room": "kitchen",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "acquisition": "complete",
+      "files_finalized": true,
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "captured_frames": 816128,
+      "levels": {
+        "frames": 816128,
+        "finite": true,
+        "peak_linear": 0.02514924295246601,
+        "rms_linear": 0.005675013097154061,
+        "peak_dbfs": -31.989501672610402,
+        "rms_dbfs": -44.92066263682834,
+        "zero_level_convention": "null dBFS represents digital silence, not 0 dBFS",
+        "samples_at_or_above_clip_threshold": 0
+      },
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "metadata_sha256": "f62d11d7cc51e4b81e4fbbb34cb372bb8f104366388dd6783d6a02496cd58dbc",
+      "capture_status_sha256": "bf31f258f2a38a8f2d105450cd9d7272d30cbed27b7a1ba2d5c840f0ab77793d",
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-003",
+      "labels": {
+        "session": "location-survey",
+        "room": "kitchen",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "acquisition": "complete",
+      "files_finalized": true,
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "captured_frames": 816128,
+      "levels": {
+        "frames": 816128,
+        "finite": true,
+        "peak_linear": 0.025061672553420067,
+        "rms_linear": 0.00567368670849019,
+        "peak_dbfs": -32.01979897291713,
+        "rms_dbfs": -44.92269297788966,
+        "zero_level_convention": "null dBFS represents digital silence, not 0 dBFS",
+        "samples_at_or_above_clip_threshold": 0
+      },
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "metadata_sha256": "954b018c5bb16530c5c6fb7249b8f4e89ace7af653cccace0b90c49789097639",
+      "capture_status_sha256": "4d92afab25fb47782b8e25c3d59a5b26ee3c4a50025979dc4fd61d45766f1622",
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-004",
+      "labels": {
+        "session": "location-survey",
+        "room": "kitchen",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "acquisition": "complete",
+      "files_finalized": true,
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "captured_frames": 816128,
+      "levels": {
+        "frames": 816128,
+        "finite": true,
+        "peak_linear": 0.02669691853225231,
+        "rms_linear": 0.005667940630053113,
+        "peak_dbfs": -31.470777275832088,
+        "rms_dbfs": -44.93149415005598,
+        "zero_level_convention": "null dBFS represents digital silence, not 0 dBFS",
+        "samples_at_or_above_clip_threshold": 0
+      },
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "metadata_sha256": "0ff34e55bbff85bfb8b11823ee5fd0aa4e43aa018b059b9009512a4286ebb524",
+      "capture_status_sha256": "eef6cbea28f094d4b6ffbad90d7322fbf6f8375f2309aac1c33f50c85428072c",
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      }
+    },
+    {
+      "run": "data/location-survey/captures/kitchen/P1/as-is/run-005",
+      "labels": {
+        "session": "location-survey",
+        "room": "kitchen",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "acquisition": "complete",
+      "files_finalized": true,
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "captured_frames": 816128,
+      "levels": {
+        "frames": 816128,
+        "finite": true,
+        "peak_linear": 0.025717029348015785,
+        "rms_linear": 0.005672789720145954,
+        "peak_dbfs": -31.795583990442616,
+        "rms_dbfs": -44.9240662926504,
+        "zero_level_convention": "null dBFS represents digital silence, not 0 dBFS",
+        "samples_at_or_above_clip_threshold": 0
+      },
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "metadata_sha256": "8d93797890f4987f4a2f96b2ee303d58ae345dc75279e03c6c2c723f620fd7dd",
+      "capture_status_sha256": "296ab793cbd8f6dc5c58b8a4d4a2bb53ea03538c7a6a6eafbb8acfcf9bae3de3",
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      }
+    }
+  ],
+  "batch_exit_code": 0,
+  "volume": {
+    "original": {
+      "volume": 25,
+      "muted": false
+    },
+    "original_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+    },
+    "requested": {
+      "volume": 50,
+      "muted": false
+    },
+    "test_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+    },
+    "restored_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+    },
+    "restoration_verified": true,
+    "operation_error": null,
+    "cleanup_errors": []
+  },
+  "current_volume_snapshot": {
+    "source": "osascript get volume settings",
+    "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+  },
+  "volume_audit_sha256": "659edf76fc7da0811769b0093b007d06f9878e5c52f675a9beb6f49a8477122b",
+  "capture_command_output_sha256": "85b8b8fe2d2fab46b0f7fc9e4213b0c205565cfc969d169ae18ff476435bda8a",
+  "acoustic_validity": "unvalidated; decay analysis and contamination review pending",
+  "exclusions": [],
+  "averaging_or_trimming": false
+}

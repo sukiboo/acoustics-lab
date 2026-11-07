@@ -1,0 +1,21 @@
+{
+  "recording": {
+    "frames": 816128,
+    "peak_dbfs": -32.01979897291713,
+    "rms_dbfs": -44.92269297788966
+  },
+  "nominal_pre_sweep": {
+    "frames": 96000,
+    "peak_dbfs": -46.81946094578231,
+    "rms_dbfs": -57.42001329666166
+  },
+  "last_recorded_window": {
+    "frames": 48000,
+    "peak_dbfs": -44.863534038143065,
+    "rms_dbfs": -55.88276747687647
+  },
+  "reference_center_amplitude": 0.9999999999999999,
+  "candidate_signed_amplitude": -0.03792683340957129,
+  "candidate_at_search_boundary": false,
+  "note": "Raw windows are not validated noise estimates or SNR; latency and remaining decay may contaminate them"
+}

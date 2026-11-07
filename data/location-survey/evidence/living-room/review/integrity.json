@@ -1,0 +1,117 @@
+[
+  {
+    "run": "data/location-survey/captures/living-room/P1/as-is/run-001",
+    "sources": {
+      "acquisition-config.toml": true,
+      "metadata.json": true,
+      "excitation.wav": true,
+      "recording.wav": true,
+      "submitted-output.wav": true,
+      "room-notes.md": true
+    },
+    "outputs": {
+      "analysis-config.json": true,
+      "diagnostics.json": true,
+      "impulse-metadata.json": true,
+      "impulse-response.wav": true,
+      "impulse-window.wav": true,
+      "inspection.svg": true,
+      "inverse-filter.wav": true,
+      "provenance.json": true,
+      "reference-response.wav": true,
+      "report.md": true
+    }
+  },
+  {
+    "run": "data/location-survey/captures/living-room/P1/as-is/run-002",
+    "sources": {
+      "acquisition-config.toml": true,
+      "metadata.json": true,
+      "excitation.wav": true,
+      "recording.wav": true,
+      "submitted-output.wav": true,
+      "room-notes.md": true
+    },
+    "outputs": {
+      "analysis-config.json": true,
+      "diagnostics.json": true,
+      "impulse-metadata.json": true,
+      "impulse-response.wav": true,
+      "impulse-window.wav": true,
+      "inspection.svg": true,
+      "inverse-filter.wav": true,
+      "provenance.json": true,
+      "reference-response.wav": true,
+      "report.md": true
+    }
+  },
+  {
+    "run": "data/location-survey/captures/living-room/P1/as-is/run-003",
+    "sources": {
+      "acquisition-config.toml": true,
+      "metadata.json": true,
+      "excitation.wav": true,
+      "recording.wav": true,
+      "submitted-output.wav": true,
+      "room-notes.md": true
+    },
+    "outputs": {
+      "analysis-config.json": true,
+      "diagnostics.json": true,
+      "impulse-metadata.json": true,
+      "impulse-response.wav": true,
+      "impulse-window.wav": true,
+      "inspection.svg": true,
+      "inverse-filter.wav": true,
+      "provenance.json": true,
+      "reference-response.wav": true,
+      "report.md": true
+    }
+  },
+  {
+    "run": "data/location-survey/captures/living-room/P1/as-is/run-004",
+    "sources": {
+      "acquisition-config.toml": true,
+      "metadata.json": true,
+      "excitation.wav": true,
+      "recording.wav": true,
+      "submitted-output.wav": true,
+      "room-notes.md": true
+    },
+    "outputs": {
+      "analysis-config.json": true,
+      "diagnostics.json": true,
+      "impulse-metadata.json": true,
+      "impulse-response.wav": true,
+      "impulse-window.wav": true,
+      "inspection.svg": true,
+      "inverse-filter.wav": true,
+      "provenance.json": true,
+      "reference-response.wav": true,
+      "report.md": true
+    }
+  },
+  {
+    "run": "data/location-survey/captures/living-room/P1/as-is/run-005",
+    "sources": {
+      "acquisition-config.toml": true,
+      "metadata.json": true,
+      "excitation.wav": true,
+      "recording.wav": true,
+      "submitted-output.wav": true,
+      "room-notes.md": true
+    },
+    "outputs": {
+      "analysis-config.json": true,
+      "diagnostics.json": true,
+      "impulse-metadata.json": true,
+      "impulse-response.wav": true,
+      "impulse-window.wav": true,
+      "inspection.svg": true,
+      "inverse-filter.wav": true,
+      "provenance.json": true,
+      "reference-response.wav": true,
+      "report.md": true
+    }
+  }
+]

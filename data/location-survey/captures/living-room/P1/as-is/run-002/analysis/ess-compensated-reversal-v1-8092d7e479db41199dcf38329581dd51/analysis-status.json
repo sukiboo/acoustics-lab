@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "state": "complete",
+  "created_at": "2026-11-07T00:44:50.835345+00:00",
+  "algorithm": "ess-compensated-reversal-v1",
+  "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+  "ended_at": "2026-11-07T00:44:50.967374+00:00",
+  "sha256": {
+    "analysis-config.json": "6ba652db31d19fabea4314188528e9b958ae61252fab138aadbbd751b4d83fd3",
+    "diagnostics.json": "ff81e52689b7b165b824ee21cca4c0973287ecb5bf37e29116a9d198256a20db",
+    "impulse-metadata.json": "3a5378646254c38ae118d91fb7af6d507e82582e2e6544b93d631f71f3f5e71c",
+    "impulse-response.wav": "36ca1cb1e15d4f36160e6ede9812733528ad90e8b7601d984fc6139df084e558",
+    "impulse-window.wav": "9dccf340db71c81f4ce99d03903c4b33392d1e4e4034225980d21f9da2c730b4",
+    "inspection.svg": "3cb3b782eac257b31b4d70d80c6a43d19b5468246cdf591a0abe4086118e11e8",
+    "inverse-filter.wav": "8093dec6606c8f62589df5d2e2b32fd2c0c12915cf50a1e3db855bbc5848a3d1",
+    "provenance.json": "3608219b267d469abdc9e6063418207b7063e0a5fc4afcea092e2d1374d5150b",
+    "reference-response.wav": "e33326ad27929603500670326ef576901badabe2b1b5e26a23499560d9974488",
+    "report.md": "ae4f8228306df336bf14612925d5de7e952c07d31b472aa062ce98076cae6a21"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "run": "data/location-survey/captures/office/P1/as-is/run-001",
+    "exit_code": 0,
+    "result": {
+      "path": "data/location-survey/captures/office/P1/as-is/run-001/analysis/ess-compensated-reversal-v1-9ff6e6b8f43643efb788225e70bdffc7",
+      "state": "complete",
+      "candidate_delay_seconds": 0.18164583333333334,
+      "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+      "decay_metrics": null
+    }
+  },
+  {
+    "run": "data/location-survey/captures/office/P1/as-is/run-002",
+    "exit_code": 0,
+    "result": {
+      "path": "data/location-survey/captures/office/P1/as-is/run-002/analysis/ess-compensated-reversal-v1-8b91fca475bf420b984e55fda7d2320e",
+      "state": "complete",
+      "candidate_delay_seconds": 0.18170833333333333,
+      "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+      "decay_metrics": null
+    }
+  },
+  {
+    "run": "data/location-survey/captures/office/P1/as-is/run-003",
+    "exit_code": 0,
+    "result": {
+      "path": "data/location-survey/captures/office/P1/as-is/run-003/analysis/ess-compensated-reversal-v1-9fc30f10e05343d095a3f4c32bfc8af4",
+      "state": "complete",
+      "candidate_delay_seconds": 0.18110416666666668,
+      "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+      "decay_metrics": null
+    }
+  },
+  {
+    "run": "data/location-survey/captures/office/P1/as-is/run-004",
+    "exit_code": 0,
+    "result": {
+      "path": "data/location-survey/captures/office/P1/as-is/run-004/analysis/ess-compensated-reversal-v1-1cc4f192175d4e58b8c6819d226f7d0d",
+      "state": "complete",
+      "candidate_delay_seconds": 0.1809375,
+      "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+      "decay_metrics": null
+    }
+  },
+  {
+    "run": "data/location-survey/captures/office/P1/as-is/run-005",
+    "exit_code": 0,
+    "result": {
+      "path": "data/location-survey/captures/office/P1/as-is/run-005/analysis/ess-compensated-reversal-v1-1070efee23f141c1a85525bd69731a21",
+      "state": "complete",
+      "candidate_delay_seconds": 0.17989583333333334,
+      "acoustic_validity": "unvalidated diagnostic; no reverberation metrics",
+      "decay_metrics": null
+    }
+  }
+]

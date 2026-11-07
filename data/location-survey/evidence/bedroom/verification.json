@@ -1,0 +1,194 @@
+{
+  "runs": [
+    {
+      "run": "data/location-survey/captures/bedroom/P1/as-is/run-001",
+      "labels": {
+        "session": "location-survey",
+        "room": "bedroom",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "files_finalized": true,
+      "acquisition": "complete",
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "capture_status_sha256": "fa42c384c74e081856a66991c768e9f20aa6bb2de7964a90e51d0bfafc3646bb"
+    },
+    {
+      "run": "data/location-survey/captures/bedroom/P1/as-is/run-002",
+      "labels": {
+        "session": "location-survey",
+        "room": "bedroom",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "files_finalized": true,
+      "acquisition": "complete",
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "capture_status_sha256": "64c10a022b961cd73c22510db5328c143a67fd471a7e815233586cacf70db971"
+    },
+    {
+      "run": "data/location-survey/captures/bedroom/P1/as-is/run-003",
+      "labels": {
+        "session": "location-survey",
+        "room": "bedroom",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "files_finalized": true,
+      "acquisition": "complete",
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "capture_status_sha256": "14424643fc9b9b69ccb431541664664b7d49c51ffb7af822c62d6af8aa30b388"
+    },
+    {
+      "run": "data/location-survey/captures/bedroom/P1/as-is/run-004",
+      "labels": {
+        "session": "location-survey",
+        "room": "bedroom",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "files_finalized": true,
+      "acquisition": "complete",
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "capture_status_sha256": "0995e1cc7c5a64465900363ea8b41c71c725e5455b6389feb8fde9512b57b7ff"
+    },
+    {
+      "run": "data/location-survey/captures/bedroom/P1/as-is/run-005",
+      "labels": {
+        "session": "location-survey",
+        "room": "bedroom",
+        "position": "P1",
+        "condition": "as-is"
+      },
+      "labels_match_plan": true,
+      "notes_match": true,
+      "files_finalized": true,
+      "acquisition": "complete",
+      "callback_flags": [],
+      "batch_stop_reason": null,
+      "source_hash_checks": {
+        "acquisition-config.toml": true,
+        "metadata.json": true,
+        "excitation.wav": true,
+        "recording.wav": true,
+        "submitted-output.wav": true,
+        "room-notes.md": true
+      },
+      "volume_before": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "volume_after": {
+        "source": "osascript get volume settings",
+        "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+      },
+      "capture_status_sha256": "6b80a20ff28185993016b99468337e01e44204f65cd5b21b02f14368dcdc8ca5"
+    }
+  ],
+  "volume": {
+    "original": {
+      "volume": 25,
+      "muted": false
+    },
+    "original_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+    },
+    "requested": {
+      "volume": 50,
+      "muted": false
+    },
+    "test_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+    },
+    "restored_snapshot": {
+      "source": "osascript get volume settings",
+      "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+    },
+    "restoration_verified": true,
+    "operation_error": null,
+    "cleanup_errors": []
+  },
+  "current_volume_snapshot": {
+    "source": "osascript get volume settings",
+    "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+  },
+  "volume_audit_sha256": "659edf76fc7da0811769b0093b007d06f9878e5c52f675a9beb6f49a8477122b"
+}

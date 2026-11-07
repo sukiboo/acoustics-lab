@@ -1,0 +1,41 @@
+{
+  "source_run": "data/location-survey/captures/office/P1/as-is/run-002",
+  "source_sha256": {
+    "capture-status.json": "1685819d43efb47f2808dcf5e25a71ddf68751865f4fe988745c8b82b13ee44a",
+    "acquisition-config.toml": "e28cbd8033ecb3b2d370e8d338aa781bbfc9b82b974e0fa64c130412b91857ca",
+    "metadata.json": "bd4b982f0340c6c1ea0b8828ef3feddc7a2085bb4c5f57ba5ebbfc7529aab88a",
+    "excitation.wav": "f4219f882aaf08000a2e8f9555c97bfa84a099b3c15c43dc2371e7111845b8e1",
+    "recording.wav": "05829f05e5fb0c980a221d243bfe76e839edc33cbfa89a332622c04cb546daff",
+    "submitted-output.wav": "c38c77411ecce0b3c032e8e7185ec6ed806445c4bdf9a5ec8e56e62cc11e3e7e"
+  },
+  "runtime": {
+    "python": "3.14.3 (main, Feb 12 2026, 00:29:58) [Clang 21.1.4 ]",
+    "executable": ".venv/bin/python",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "acoustics-lab": "0.1.0",
+      "numpy": "2.5.4",
+      "sounddevice": "0.5.6",
+      "soundfile": "0.13.1"
+    },
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "__main__.py": "98b392ca316747ae3984de26995841df82e929088c2c13015055c657eb24c848",
+      "analysis.py": "fc194de96aad1fbc04e239c34eba189ad98ac6e19078d25c5d3b37e8bd71d130",
+      "capture.py": "bc00aceb986786d29f7c15fab31907e716a21c1ae668a5e87bb0f8094478f476",
+      "cli.py": "27ece17a25f24738ededecc92e62248fb716c49c21c75f145d2be2080804946e",
+      "config.py": "048abf76b7d1f416d69c364dbd5b075937243cd26c2277d098bae099a3ad74b0",
+      "constants.py": "213271c8a73450d6c17e1f6c0cc57ebc612d0fb59406ce2364ddf884af741df5",
+      "devices.py": "e321691e831fa7f1f97b29c6ff39b2d2ccc2902a37a1d3e54bad466722285231",
+      "excitation.py": "c81a62c36189e598a24b9760032818f05dcde06ea08d99e0bfdbd1fbbb963ba8",
+      "impulse.py": "d66b271c1d12ebabf7db8161fb94864cfbdac687cb6a906f4b0c0259d1789631",
+      "inspection.py": "f43b11ca0fabd803a8105d0bb5a6436b084ab0141ac6e7a8d675858abb505d9f",
+      "storage.py": "1d719e20d9216b82b17bf04be08fae18284e8d2a6fd11caf46e021bc23160732",
+      "volume.py": "d29737302c2c216184ffe571cf5d681d083daaaa588fe59a11f86af4b42bbfa4"
+    },
+    "git": {
+      "revision": "d4c788f4952eb1cdf5523ece09d784f67ccf6586",
+      "dirty": true
+    }
+  }
+}

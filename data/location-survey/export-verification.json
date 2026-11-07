@@ -1,0 +1,129 @@
+{
+  "scope": "Export integrity, not acoustic validation or an offline unit-test run",
+  "captures_checked": 20,
+  "originals_unchanged": true,
+  "manifest_hashes_verified": 522,
+  "known_path_and_secret_patterns_found": false,
+  "checks": [
+    {
+      "run": "captures/bedroom/P1/as-is/run-001",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/bedroom/P1/as-is/run-002",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/bedroom/P1/as-is/run-003",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/bedroom/P1/as-is/run-004",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/bedroom/P1/as-is/run-005",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/kitchen/P1/as-is/run-001",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/kitchen/P1/as-is/run-002",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/kitchen/P1/as-is/run-003",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/kitchen/P1/as-is/run-004",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/kitchen/P1/as-is/run-005",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/living-room/P1/as-is/run-001",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/living-room/P1/as-is/run-002",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/living-room/P1/as-is/run-003",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/living-room/P1/as-is/run-004",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/living-room/P1/as-is/run-005",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/office/P1/as-is/run-001",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/office/P1/as-is/run-002",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/office/P1/as-is/run-003",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/office/P1/as-is/run-004",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    },
+    {
+      "run": "captures/office/P1/as-is/run-005",
+      "capture_integrity": "passed",
+      "analysis_and_provenance_hashes": "passed",
+      "wav_bytes_preserved": true
+    }
+  ]
+}

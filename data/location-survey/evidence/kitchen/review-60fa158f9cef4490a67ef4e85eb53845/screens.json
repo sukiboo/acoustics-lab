@@ -1,0 +1,22 @@
+[
+  {
+    "run": "data/location-survey/captures/kitchen/P1/as-is/run-001",
+    "screen": "data/location-survey/screens/kitchen/run-001"
+  },
+  {
+    "run": "data/location-survey/captures/kitchen/P1/as-is/run-002",
+    "screen": "data/location-survey/screens/kitchen/run-002"
+  },
+  {
+    "run": "data/location-survey/captures/kitchen/P1/as-is/run-003",
+    "screen": "data/location-survey/screens/kitchen/run-003"
+  },
+  {
+    "run": "data/location-survey/captures/kitchen/P1/as-is/run-004",
+    "screen": "data/location-survey/screens/kitchen/run-004"
+  },
+  {
+    "run": "data/location-survey/captures/kitchen/P1/as-is/run-005",
+    "screen": "data/location-survey/screens/kitchen/run-005"
+  }
+]

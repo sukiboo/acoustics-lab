@@ -1,0 +1,4 @@
+data/location-survey/evidence/kitchen/review-60fa158f9cef4490a67ef4e85eb53845/review_waveforms.py:39: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  rate, raw = wavfile.read(run / 'recording.wav')
+data/location-survey/evidence/kitchen/review-60fa158f9cef4490a67ef4e85eb53845/review_waveforms.py:42: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  ir_rate, response = wavfile.read(analysis / 'impulse-response.wav')

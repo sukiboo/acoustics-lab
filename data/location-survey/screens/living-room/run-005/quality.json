@@ -1,0 +1,275 @@
+{
+  "created_at": "2026-11-07T00:45:36.667857+00:00",
+  "source": "data/location-survey/captures/living-room/P1/as-is/run-005/analysis/ess-compensated-reversal-v1-0c4f1a9e278d4ee988958e9d5ebdac99/impulse-response.wav",
+  "source_sha256": "a6211dd49cab104660999557204fd4484420a2c67bd20c665e4ec19d7858907c",
+  "metadata_sha256": "b9573500eb2a79e326c3d9fab88f047613838ee2c4bec82d9dd8a59c129810ea",
+  "script_sha256": "7b5f47c098e71bfb2ca856d6a0c507db0b96db0b7c0d18b00c733f835c6c7ddd",
+  "python": "3.12.11",
+  "numpy": "2.2.1",
+  "scipy": "1.16.2",
+  "sample_rate": 48000,
+  "candidate_frame": 584712,
+  "integration_end_frame_exclusive": 816128,
+  "status": "Exploratory quality screen, NOT accepted room T20; no validated noise compensation or arrival selection",
+  "filter": {
+    "octave_centers_hz": [
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "butterworth_bandpass_prototype_order": 3,
+    "causal": true
+  },
+  "screening_thresholds": {
+    "minimum_fit_r2": 0.98,
+    "minimum_fit_end_power_clearance_db": 10.0,
+    "maximum_integrated_noise_fraction_at_fit_end": 0.05,
+    "maximum_tail_window_change_db": 3.0,
+    "maximum_truncation_relative_spread": 0.1
+  },
+  "tail_windows_seconds": [
+    [
+      1.8,
+      2.3
+    ],
+    [
+      2.3,
+      2.8
+    ]
+  ],
+  "envelope_seconds": 0.02,
+  "rew_file": null,
+  "rew_sha256": null,
+  "bands": [
+    {
+      "center_hz": 500,
+      "uncompensated_fit": {
+        "start_seconds": 0.006833333333333334,
+        "end_seconds": 4.336916666666666,
+        "slope_db_per_second": -2.2039396410475467,
+        "r_squared": 0.9086872574523744,
+        "uncompensated_t20_diagnostic_seconds": 27.223976048401042
+      },
+      "tail_mean_square": [
+        3.242952211079805e-11,
+        3.476484122155813e-11
+      ],
+      "tail_window_change_db": 0.3019970135800658,
+      "peak_envelope_above_late_tail_db": 37.6552997384011,
+      "rew_t20_unvalidated_seconds": null,
+      "truncation_checks": [
+        {
+          "integration_seconds": 1.5,
+          "fit": {
+            "start_seconds": 0.006729166666666666,
+            "end_seconds": 1.1124375,
+            "slope_db_per_second": -11.411020252852461,
+            "r_squared": 0.8116831227188472,
+            "uncompensated_t20_diagnostic_seconds": 5.258074972305964
+          }
+        },
+        {
+          "integration_seconds": 2.0,
+          "fit": {
+            "start_seconds": 0.00675,
+            "end_seconds": 1.5594375,
+            "slope_db_per_second": -6.994971056943842,
+            "r_squared": 0.8078843645747243,
+            "uncompensated_t20_diagnostic_seconds": 8.577590888019266
+          }
+        },
+        {
+          "integration_seconds": 2.5,
+          "fit": {
+            "start_seconds": 0.0067708333333333336,
+            "end_seconds": 2.027041666666667,
+            "slope_db_per_second": -5.043844587583432,
+            "r_squared": 0.834753304455232,
+            "uncompensated_t20_diagnostic_seconds": 11.895687695791345
+          }
+        }
+      ],
+      "fit_end_power_clearance_db": 0.0730011182354285,
+      "integrated_noise_fraction_at_fit_end": 1.1038249378032308,
+      "truncation_relative_spread": 2.1458117698319965,
+      "screening_flags": [
+        "curved or poor linear fit",
+        "fit end too close to diagnostic tail power",
+        "late integrated energy substantially affected by diagnostic tail power",
+        "sensitive to integration endpoint"
+      ]
+    },
+    {
+      "center_hz": 1000,
+      "uncompensated_fit": {
+        "start_seconds": 0.0029375,
+        "end_seconds": 0.3314375,
+        "slope_db_per_second": -42.169791721807464,
+        "r_squared": 0.9767707122607094,
+        "uncompensated_t20_diagnostic_seconds": 1.4228194532194456
+      },
+      "tail_mean_square": [
+        1.6021428721812498e-11,
+        1.579844247919804e-11
+      ],
+      "tail_window_change_db": 0.06086968699683222,
+      "peak_envelope_above_late_tail_db": 49.97745969376484,
+      "rew_t20_unvalidated_seconds": null,
+      "truncation_checks": [
+        {
+          "integration_seconds": 1.5,
+          "fit": {
+            "start_seconds": 0.0029375,
+            "end_seconds": 0.25833333333333336,
+            "slope_db_per_second": -52.166078927216795,
+            "r_squared": 0.9869867338007811,
+            "uncompensated_t20_diagnostic_seconds": 1.150172702911278
+          }
+        },
+        {
+          "integration_seconds": 2.0,
+          "fit": {
+            "start_seconds": 0.0029375,
+            "end_seconds": 0.2644166666666667,
+            "slope_db_per_second": -51.04600644393137,
+            "r_squared": 0.9866135857372214,
+            "uncompensated_t20_diagnostic_seconds": 1.1754102657551408
+          }
+        },
+        {
+          "integration_seconds": 2.5,
+          "fit": {
+            "start_seconds": 0.0029375,
+            "end_seconds": 0.2702291666666667,
+            "slope_db_per_second": -49.917139471492916,
+            "r_squared": 0.9860688404185773,
+            "uncompensated_t20_diagnostic_seconds": 1.2019919537710146
+          }
+        }
+      ],
+      "fit_end_power_clearance_db": 15.173111660916163,
+      "integrated_noise_fraction_at_fit_end": 0.671346340888639,
+      "truncation_relative_spread": 0.22936526942631463,
+      "screening_flags": [
+        "curved or poor linear fit",
+        "late integrated energy substantially affected by diagnostic tail power",
+        "sensitive to integration endpoint"
+      ]
+    },
+    {
+      "center_hz": 2000,
+      "uncompensated_fit": {
+        "start_seconds": 0.0012916666666666667,
+        "end_seconds": 0.18847916666666667,
+        "slope_db_per_second": -60.449459947579854,
+        "r_squared": 0.9450532205707234,
+        "uncompensated_t20_diagnostic_seconds": 0.9925646987091429
+      },
+      "tail_mean_square": [
+        9.006695681492484e-12,
+        9.055219939796145e-12
+      ],
+      "tail_window_change_db": 0.02333514203288466,
+      "peak_envelope_above_late_tail_db": 61.34766684909152,
+      "rew_t20_unvalidated_seconds": null,
+      "truncation_checks": [
+        {
+          "integration_seconds": 1.5,
+          "fit": {
+            "start_seconds": 0.0012916666666666667,
+            "end_seconds": 0.18035416666666668,
+            "slope_db_per_second": -62.96473767875233,
+            "r_squared": 0.9455106359910239,
+            "uncompensated_t20_diagnostic_seconds": 0.9529143169963084
+          }
+        },
+        {
+          "integration_seconds": 2.0,
+          "fit": {
+            "start_seconds": 0.0012916666666666667,
+            "end_seconds": 0.18233333333333332,
+            "slope_db_per_second": -62.57307191988761,
+            "r_squared": 0.9460014469355041,
+            "uncompensated_t20_diagnostic_seconds": 0.958878926014981
+          }
+        },
+        {
+          "integration_seconds": 2.5,
+          "fit": {
+            "start_seconds": 0.0012916666666666667,
+            "end_seconds": 0.18370833333333333,
+            "slope_db_per_second": -62.26005187352081,
+            "r_squared": 0.9461885827143097,
+            "uncompensated_t20_diagnostic_seconds": 0.9636998074124316
+          }
+        }
+      ],
+      "fit_end_power_clearance_db": 29.222267881303612,
+      "integrated_noise_fraction_at_fit_end": 0.05232379461913463,
+      "truncation_relative_spread": 0.0412470823934988,
+      "screening_flags": [
+        "curved or poor linear fit",
+        "late integrated energy substantially affected by diagnostic tail power"
+      ]
+    },
+    {
+      "center_hz": 4000,
+      "uncompensated_fit": {
+        "start_seconds": 0.0013333333333333333,
+        "end_seconds": 0.27825,
+        "slope_db_per_second": -44.14278336163177,
+        "r_squared": 0.9575315652155979,
+        "uncompensated_t20_diagnostic_seconds": 1.3592255728067903
+      },
+      "tail_mean_square": [
+        4.9727714624698745e-11,
+        3.561223370000152e-11
+      ],
+      "tail_window_change_db": 1.4499928577460754,
+      "peak_envelope_above_late_tail_db": 49.777568662307,
+      "rew_t20_unvalidated_seconds": null,
+      "truncation_checks": [
+        {
+          "integration_seconds": 1.5,
+          "fit": {
+            "start_seconds": 0.0013333333333333333,
+            "end_seconds": 0.19197916666666667,
+            "slope_db_per_second": -63.014576735245605,
+            "r_squared": 0.9727037798662767,
+            "uncompensated_t20_diagnostic_seconds": 0.9521606445456059
+          }
+        },
+        {
+          "integration_seconds": 2.0,
+          "fit": {
+            "start_seconds": 0.0013333333333333333,
+            "end_seconds": 0.19614583333333332,
+            "slope_db_per_second": -61.53636292971148,
+            "r_squared": 0.9721857843943109,
+            "uncompensated_t20_diagnostic_seconds": 0.9750332509663212
+          }
+        },
+        {
+          "integration_seconds": 2.5,
+          "fit": {
+            "start_seconds": 0.0013333333333333333,
+            "end_seconds": 0.2016875,
+            "slope_db_per_second": -60.274055131937494,
+            "r_squared": 0.9724072528948002,
+            "uncompensated_t20_diagnostic_seconds": 0.9954531824457871
+          }
+        }
+      ],
+      "fit_end_power_clearance_db": 13.546919060106799,
+      "integrated_noise_fraction_at_fit_end": 0.7281818612446583,
+      "truncation_relative_spread": 0.4131618684187619,
+      "screening_flags": [
+        "curved or poor linear fit",
+        "late integrated energy substantially affected by diagnostic tail power",
+        "sensitive to integration endpoint"
+      ]
+    }
+  ],
+  "source_unchanged": true
+}

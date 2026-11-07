@@ -1,0 +1,25 @@
+{
+  "original": {
+    "volume": 25,
+    "muted": false
+  },
+  "original_snapshot": {
+    "source": "osascript get volume settings",
+    "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+  },
+  "requested": {
+    "volume": 50,
+    "muted": false
+  },
+  "test_snapshot": {
+    "source": "osascript get volume settings",
+    "value": "output volume:50, input volume:50, alert volume:100, output muted:false"
+  },
+  "restored_snapshot": {
+    "source": "osascript get volume settings",
+    "value": "output volume:25, input volume:50, alert volume:100, output muted:false"
+  },
+  "restoration_verified": true,
+  "operation_error": null,
+  "cleanup_errors": []
+}

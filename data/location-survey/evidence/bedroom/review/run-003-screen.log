@@ -1,0 +1,101 @@
+data/location-survey/screens/bedroom/run-003
+{
+  "center_hz": 500,
+  "uncompensated_fit": {
+    "start_seconds": 0.0068125,
+    "end_seconds": 1.5396875,
+    "slope_db_per_second": -3.16886121134596,
+    "r_squared": 0.3919786078110694,
+    "uncompensated_t20_diagnostic_seconds": 18.934246720927
+  },
+  "tail_mean_square": [
+    7.948386061406172e-12,
+    7.683482691567503e-12
+  ],
+  "tail_window_change_db": 0.14720835803536697,
+  "peak_envelope_above_late_tail_db": 46.86465078863027,
+  "rew_t20_unvalidated_seconds": null,
+  "fit_end_power_clearance_db": 0.8445383385048981,
+  "integrated_noise_fraction_at_fit_end": 1.000900978187062,
+  "truncation_relative_spread": 28.28713676013609,
+  "screening_flags": [
+    "curved or poor linear fit",
+    "fit end too close to diagnostic tail power",
+    "late integrated energy substantially affected by diagnostic tail power",
+    "sensitive to integration endpoint"
+  ]
+}
+{
+  "center_hz": 1000,
+  "uncompensated_fit": {
+    "start_seconds": 0.0028333333333333335,
+    "end_seconds": 0.09722916666666667,
+    "slope_db_per_second": -154.14065050330765,
+    "r_squared": 0.9467112497282539,
+    "uncompensated_t20_diagnostic_seconds": 0.38925487730903585
+  },
+  "tail_mean_square": [
+    3.887189230586604e-12,
+    4.129634973949287e-12
+  ],
+  "tail_window_change_db": 0.2627598241405875,
+  "peak_envelope_above_late_tail_db": 53.576965543751236,
+  "rew_t20_unvalidated_seconds": null,
+  "fit_end_power_clearance_db": 23.761964069380674,
+  "integrated_noise_fraction_at_fit_end": 0.3122532707517061,
+  "truncation_relative_spread": 0.11699714054784328,
+  "screening_flags": [
+    "curved or poor linear fit",
+    "late integrated energy substantially affected by diagnostic tail power",
+    "sensitive to integration endpoint"
+  ]
+}
+{
+  "center_hz": 2000,
+  "uncompensated_fit": {
+    "start_seconds": 0.0010416666666666667,
+    "end_seconds": 0.06510416666666667,
+    "slope_db_per_second": -208.1700916479552,
+    "r_squared": 0.9366111318525153,
+    "uncompensated_t20_diagnostic_seconds": 0.28822584226685366
+  },
+  "tail_mean_square": [
+    1.5576161886837732e-12,
+    1.6956330892632725e-12
+  ],
+  "tail_window_change_db": 0.36871430711771036,
+  "peak_envelope_above_late_tail_db": 66.65565828695689,
+  "rew_t20_unvalidated_seconds": null,
+  "fit_end_power_clearance_db": 41.16788258464418,
+  "integrated_noise_fraction_at_fit_end": 0.015844897082851063,
+  "truncation_relative_spread": 0.007123185547315637,
+  "screening_flags": [
+    "curved or poor linear fit"
+  ]
+}
+{
+  "center_hz": 4000,
+  "uncompensated_fit": {
+    "start_seconds": 0.0006041666666666667,
+    "end_seconds": 0.06983333333333333,
+    "slope_db_per_second": -203.9846452002494,
+    "r_squared": 0.9733806932128007,
+    "uncompensated_t20_diagnostic_seconds": 0.29413978655647677
+  },
+  "tail_mean_square": [
+    3.6174991655292757e-13,
+    4.0753835319820256e-13
+  ],
+  "tail_window_change_db": 0.5176004659155099,
+  "peak_envelope_above_late_tail_db": 72.33399270969728,
+  "rew_t20_unvalidated_seconds": null,
+  "fit_end_power_clearance_db": 45.850635604047625,
+  "integrated_noise_fraction_at_fit_end": 0.004277859449686142,
+  "truncation_relative_spread": 0.0011535999462254272,
+  "screening_flags": [
+    "curved or poor linear fit"
+  ]
+}
+
+data/location-survey/tools/inspect_decay_quality.py:60: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  rate, response = wavfile.read(source)

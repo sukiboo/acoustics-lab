@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "algorithm": "ess-compensated-reversal-v1",
+  "sample_rate": 48000,
+  "inverse": {
+    "frames": 480000,
+    "start_hz": 200.0,
+    "end_hz": 8000.0,
+    "log_frequency_ratio": 3.6888794541139363,
+    "formula": "q[k] = x[N-1-k] * exp(-k * log(f_end/f_start) / N) / C",
+    "normalization_formula": "C = sum(x[n]^2 * exp(-(N-1-n) * log(f_end/f_start) / N))",
+    "normalization_divisor": 1000.5023581796016,
+    "reference_zero_frame": 479999,
+    "scaling": "An isolated unit-gain delayed copy of the archived sweep has unit response at its delay",
+    "limitation": "Recovery is the system convolved with a finite-bandwidth, tapered reference kernel, not an ideal delta"
+  },
+  "full_response_frames": 1296127,
+  "convolution_fft_frames": 2097152,
+  "zero_delay_frame": 575999,
+  "time_axis_formula": "delay_seconds = (frame - zero_delay_frame) / sample_rate",
+  "time_reference": "Nominal sweep submission start; includes uncorrected audio-system latency",
+  "full_overlap_frames_half_open": [
+    479999,
+    816128
+  ],
+  "full_overlap_note": "Complete finite-inverse overlap only; does not establish a usable room-decay interval",
+  "candidate_search_frames_half_open": [
+    575999,
+    624000
+  ],
+  "candidate_peak_frame": 584716,
+  "candidate_delay_seconds": 0.18160416666666668,
+  "candidate_note": "Largest absolute sample within the configured search; not a validated direct arrival or proof of sweep detection",
+  "inspection_window": {
+    "file": "impulse-window.wav",
+    "source_frames_half_open": [
+      579916,
+      816128
+    ],
+    "candidate_peak_frame": 4800,
+    "zero_delay_frame": -3917,
+    "seconds_after_candidate": 4.8210625,
+    "note": "Unnormalized inspection/IR-import window; ends before incomplete inverse overlap, not at a validated noise intersection"
+  },
+  "amplitude_scaling": "No recording or response peak normalization; inverse has unit isolated-reference-peak gain",
+  "processing": "No filtering, denoising, resampling, clock-drift correction, or harmonic separation",
+  "wav_precision": "Float32 export of float64 computation; values are not calibrated SPL",
+  "validation": "Offline suite covers ideal integer-delay/gain and linear convolution; real-device and independent REW import validation remain pending",
+  "decay_metrics": null
+}

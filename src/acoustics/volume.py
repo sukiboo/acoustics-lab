@@ -39,8 +39,8 @@ def set_output_state(volume, muted):
         raise ValueError("Invalid output volume or mute state")
     level = f"set volume output volume {volume}"
     mute = "set volume with output muted" if muted else "set volume without output muted"
-    # Restore mute before raising a previously muted output's volume.
-    script = "\n".join((mute, level) if muted else (level, mute))
+    # Mute before changing the level, then reapply: setting volume can unmute macOS.
+    script = "\n".join((mute, level, mute) if muted else (level, mute))
     subprocess.run(
         ["osascript", "-e", script], capture_output=True, text=True,
         check=True, timeout=SUBPROCESS_TIMEOUT_SECONDS,

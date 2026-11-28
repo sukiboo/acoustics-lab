@@ -12,6 +12,7 @@
 
 # Local originals stay private; the reviewed survey export is allowlisted below.
 results/
+reports/
 private-notes/
 recordings/
 captures/

@@ -88,6 +88,8 @@ The initial profile uses 48 kHz, a 200–8,000 Hz exponential sweep, a ten-secon
 
 **Volume policy:** The operator or an authorized agent chooses a conservative test level and announces it before playback. Respect quiet hours and keep the level fixed within matched measurements. No percentage is a prescribed optimum or a calibrated sound-pressure level. The CLI saves the original volume/mute state, applies the requested level, then restores and verifies the original state in a cleanup block, including after failure or cancellation. An unreadable original state prevents playback. Restoration failures produce an error and require attention; the CLI does not silently claim success.
 
+A live batch starting muted exposed a macOS behavior: changing the volume after muting can unmute the output. That batch required a separate, verified mute restoration. The setter now reapplies mute after setting the level. A subsequent complete live batch successfully restored an originally muted state automatically. Failure/cancellation restoration remains physically unverified, and the offline suite has not been rerun for this change.
+
 - Default countdown: five seconds before the batch.
 - Separate captures with a configured gap; no averaging.
 - Maximum 10 captures per batch, 60 seconds per recording including block padding, and 128 MiB for the main audio buffers.
@@ -171,7 +173,7 @@ Recordings may contain private speech or household sounds. Metadata and error re
 
 This repository contains source code, synthetic offline tests, dependency files, a generic device profile, documentation, and an explicitly approved [path-sanitized four-room survey](data/location-survey/README.md). The survey includes 20 raw recordings, provisional recovery outputs, and review evidence—not validated reverberation results. Audio is unchanged and may contain incidental sounds; path sanitization does not anonymize audio. Room labels, timestamps, and device details remain. Review this dataset before any public release.
 
-`.gitignore` allows reviewed project files and the specific `data/location-survey/` export. Original `results/`, local planning notes, private profiles, environment files, and common key files remain excluded. Keep new captures and identifying metadata outside the tracked export; future exports require separate review and approval.
+`.gitignore` allows reviewed project files and the specific `data/location-survey/` export. Original `results/`, compiled `reports/`, local planning notes, private profiles, environment files, and common key files remain excluded. Keep new captures and identifying metadata outside the tracked export; future exports require separate review and approval.
 
 Before committing or publishing, inspect the staged files and commit metadata. Ignore rules are a safeguard, not a secret scanner: they can be overridden and do not protect already tracked files. Do not commit credentials or identifying local paths. Commit recordings or room-specific data only with explicit approval and a documented privacy review, as for the survey snapshot. Use a GitHub noreply address if you do not want a personal email in commit history.
 

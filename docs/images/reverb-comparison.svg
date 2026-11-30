@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="chart-title chart-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" font-family="system-ui, sans-serif" fill="#52646d" role="img" aria-labelledby="chart-title chart-description">
 <title id="chart-title">Reverberation readings from both dates</title>
 <desc id="chart-description">Two bars per room: before and after setup. Values are approximate seconds; lower means less lingering sound.</desc>
 <text x="18" y="62" font-size="16">Seconds</text>

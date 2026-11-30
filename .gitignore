@@ -9,8 +9,16 @@
 !/config/
 /config/*
 !/config/macbook.toml
+!/docs/
+/docs/*
+!/docs/usage.md
+!/docs/images/
+/docs/images/*
+!/docs/images/reverb-comparison.svg
+!/docs/images/frequency-comparison.png
+!/docs/images/office-decay.png
 
-# Local originals stay private; the reviewed survey export is allowlisted below.
+# Recordings and generated reports stay private; selected metadata is allowlisted below.
 results/
 reports/
 private-notes/
@@ -38,7 +46,7 @@ capture-status.json
 metadata.json
 volume-*.json
 
-# Explicitly approved, path-sanitized survey snapshot only.
+# Reviewed historical survey metadata and diagnostics only; audio stays ignored.
 !/data/
 /data/*
 !/data/location-survey/
@@ -47,7 +55,6 @@ volume-*.json
 !/data/location-survey/**/*.json
 !/data/location-survey/**/*.md
 !/data/location-survey/**/*.toml
-!/data/location-survey/**/*.wav
 !/data/location-survey/**/*.svg
 !/data/location-survey/**/*.png
 !/data/location-survey/**/*.py
